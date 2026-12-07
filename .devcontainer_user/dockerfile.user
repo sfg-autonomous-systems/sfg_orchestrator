@@ -78,7 +78,7 @@ RUN sudo apt update && sudo apt install -y --no-install-recommends \
 RUN sudo apt update && sudo apt install -y --no-install-recommends \
         ros-${ROS_DISTRO}-urdf-tutorial && \
     sudo apt -y autoremove && sudo apt clean && sudo rm -rf "/var/lib/apt/lists/"* && \
-    echo 'visualize_urdf() { ros2 launch urdf_tutorial display.launch.py model:="$1"; }' >> ${HOME}/.bashrc
+    echo 'sfg_visualize_urdf() { ros2 launch urdf_tutorial display.launch.py model:="$(realpath "$1")"; }' >> ${HOME}/.bashrc
 
 RUN sudo rm -rf "${HOME}/dependencies"
 
