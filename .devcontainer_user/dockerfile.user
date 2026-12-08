@@ -71,6 +71,7 @@ RUN sudo apt update && sudo apt install -y --no-install-recommends \
     rm -rf "gltfpack-ubuntu.zip" "gltfpack"
 
 RUN sudo apt update && sudo apt install -y --no-install-recommends \
+        libglm-dev \
         python3-requests && \
     sudo apt -y autoremove && sudo apt clean && sudo rm -rf "/var/lib/apt/lists/"*
 
